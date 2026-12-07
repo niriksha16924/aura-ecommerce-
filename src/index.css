@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aura-cream: #f8f2ed;
+  --aura-warm-white: #fffbf7;
+  --aura-blush: #e9d8d1;
+  --aura-sand: #d5c0b1;
+  --aura-taupe: #a58f82;
+  --aura-burgundy: #551923;
+  --aura-burgundy-deep: #351116;
+  --aura-burgundy-hover: #702633;
+  --aura-charcoal: #292323;
+  --aura-muted: #766b66;
+  --aura-border: #e6dad3;
+  --aura-gold: #9e7730;
+}
+
+@layer base {
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--aura-cream);
+    color: var(--aura-charcoal);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  /* Visible, high-contrast keyboard focus ring */
+  *:focus-visible {
+    outline: 2px solid var(--aura-burgundy);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
