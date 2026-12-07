@@ -43,13 +43,23 @@ export function loadEnv(overrides = {}) {
   }
 
   const data = parsed.data;
+  const configuredOrigins = data.CORS_ORIGIN.split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const vercelOrigins = [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]
+    .map((host) => (host || '').trim().replace(/^https?:\/\//, ''))
+    .filter(Boolean)
+    .map((host) => `https://${host}`);
+
   return {
     nodeEnv: data.NODE_ENV,
     isProduction: data.NODE_ENV === 'production',
     port: data.PORT,
-    corsOrigins: data.CORS_ORIGIN.split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
+    corsOrigins: Array.from(new Set([...configuredOrigins, ...vercelOrigins])),
     supabaseUrl: data.SUPABASE_URL || '',
     supabasePublishableKey: data.SUPABASE_PUBLISHABLE_KEY || '',
     supabaseServiceRoleKey: data.SUPABASE_SERVICE_ROLE_KEY || '',

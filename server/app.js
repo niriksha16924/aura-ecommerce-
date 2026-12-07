@@ -15,6 +15,7 @@ export function createApp({ config = env, routesDeps = {} } = {}) {
   const app = express();
 
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
   app.use(requestIdMiddleware);
   app.use(helmet());
 

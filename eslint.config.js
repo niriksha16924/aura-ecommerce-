@@ -46,7 +46,7 @@ export default [
     },
   },
   {
-    files: ['server/**/*.js', 'vite.config.js', 'tailwind.config.js', 'postcss.config.js'],
+    files: ['api/**/*.js', 'server/**/*.js', 'vite.config.js', 'tailwind.config.js', 'postcss.config.js'],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: 'module',
